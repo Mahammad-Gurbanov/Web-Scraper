@@ -1,6 +1,11 @@
 import requests
 import selectorlib
-import datetime
+import datetime, os
+
+
+if not os.path.exists("temperatures.txt"):
+    with open("temperatures.txt", "w") as file_obj:
+        file_obj.write("Date,Temp\n")
 
 
 def get_website(url: str) -> str:
