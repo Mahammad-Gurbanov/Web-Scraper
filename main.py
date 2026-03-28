@@ -37,6 +37,20 @@ def get_date():
     return curr.strftime("%d:%m:%Y %H:%M:%S")
 
 
+def store_data_in_txt(date: str,temp: str,file: str= "temperatures.txt") -> None:
+    """
+    Store both date and temperature in a txt file.
+    :param date: The date of scrapping, as a string.
+    :param temp: The temperature as a string.
+    :param file: Where both date and temp, will be stored.
+    By default, it's temperatures.txt
+    :return: None
+    """
+    with open(file, "a") as file_obj:
+        file_obj.write(date + "," + temp + "\n")
+
+
+
 if __name__ == "__main__":
     url = "https://programmer100.pythonanywhere.com"
     website_data = get_website(url)
@@ -44,3 +58,4 @@ if __name__ == "__main__":
     curr_date = get_date()
     print(website_data)
     print("Temperature is:", temp)
+    store_data_in_txt(curr_date,temp)
