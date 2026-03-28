@@ -1,5 +1,6 @@
 import requests
 import selectorlib
+import datetime
 
 
 def get_website(url: str) -> str:
@@ -27,9 +28,19 @@ def get_temperature(html: str) -> str:
     return temp
 
 
+def get_date():
+    """
+    Get the current date. With the format of dd:mm:yyyy hh:mm:ss.
+    :return: Current date as a string.
+    """
+    curr = datetime.datetime.now()
+    return curr.strftime("%d:%m:%Y %H:%M:%S")
+
+
 if __name__ == "__main__":
     url = "https://programmer100.pythonanywhere.com"
     website_data = get_website(url)
     temp = get_temperature(website_data)
+    curr_date = get_date()
     print(website_data)
     print("Temperature is:", temp)
