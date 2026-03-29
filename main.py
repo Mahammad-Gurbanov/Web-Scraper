@@ -1,6 +1,12 @@
 import requests
 import selectorlib
 import datetime, os
+import sqlite3
+
+
+# connect to db
+connection = sqlite3.connect("temperatures_data.db")
+cursor = connection.cursor()
 
 
 if not os.path.exists("temperatures.txt"):
@@ -55,12 +61,26 @@ def store_data_in_txt(date: str,temp: str,file: str= "temperatures.txt") -> None
         file_obj.write(date + "," + temp + "\n")
 
 
+def store_data_in_db(date: str, time: str, temp: float) -> None:
+    """
+    Store date, time and temperature in a SQLite database file.
+    :param date: String representation of date, in the format of dd:mm:yyyy.
+    :param time: String representation of time, in the format of hh:mm:yyyy.
+    :param temp: Float representation of temperature.
+    :param file: path to sqlite database.
+    :return: None
+    """
+    cursor.execute("INSERT INTO temperatures VALUES(?, ?, ?)",
+                   (date, time, temp)
+                   )
+    connection.commit()
+
 
 if __name__ == "__main__":
     url = "https://programmer100.pythonanywhere.com"
-    website_data = get_website(url)
-    temp = get_temperature(website_data)
-    curr_date = get_date()
-    print(website_data)
-    print("Temperature is:", temp)
-    store_data_in_txt(curr_date,temp)
+    for _ in range(0, 3):
+        website_data = get_website(url)
+        temp = get_temperature(website_data)
+        date, time = get_date().split(" ")
+        store_data_in_txt(date + " " + time, temp)
+        store_data_in_db(date, time, temp)
