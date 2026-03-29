@@ -91,7 +91,18 @@ def get_avg_temperature() -> float:
     return round(avg_temp, 2)
 
 
+def get_temp_data(date: str) -> list[tuple]:
+    """
+    Get temp data from temperatures_data.db file, based on inputted date.
+    :param date: String representation of date, in dd:mm:yyyy format.
+    :return: List of tuples, each tuple representing a row in db.
+    """
+    cursor.execute("SELECT * FROM temperatures WHERE date=?", (date,))
+    rows = cursor.fetchall()
+    if not rows:
+        raise ValueError("Please check the date")
+    return rows
+
+
 if __name__ == "__main__":
-    url = "https://programmer100.pythonanywhere.com"
-    avg_temp = get_avg_temperature()
-    print(avg_temp)
+    print(get_temp_data('28:03:2026'))
