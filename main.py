@@ -76,11 +76,22 @@ def store_data_in_db(date: str, time: str, temp: float) -> None:
     connection.commit()
 
 
+def get_avg_temperature() -> float:
+    """
+    Get the average temperature, from data stored in temperatures_data.db file.
+    :return: Average temperature as a float, rounded to second decimal point.
+    """
+    cursor.execute("SELECT temperature from temperatures")
+    temperatures = cursor.fetchall()
+    print(temperatures)
+    temp_sum = 0
+    for col in temperatures:
+        temp_sum += col[0]
+    avg_temp = temp_sum / len(temperatures)
+    return round(avg_temp, 2)
+
+
 if __name__ == "__main__":
     url = "https://programmer100.pythonanywhere.com"
-    for _ in range(0, 3):
-        website_data = get_website(url)
-        temp = get_temperature(website_data)
-        date, time = get_date().split(" ")
-        store_data_in_txt(date + " " + time, temp)
-        store_data_in_db(date, time, temp)
+    avg_temp = get_avg_temperature()
+    print(avg_temp)
